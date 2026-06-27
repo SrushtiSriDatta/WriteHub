@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Messages — WriteHub Admin</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<nav class="admin-navbar">
+  <div class="admin-brand">Write<span>Hub</span> Admin</div>
+  <div class="admin-nav-links">
+    <a href="/dashboard">← Dashboard</a>
+    <a href="/">View Blog</a>
+    <a href="/logout" class="btn-logout">Logout</a>
+  </div>
+</nav>
+
+<div class="admin-content">
+  <div class="admin-header">
+    <h1>Contact Messages</h1>
+    <span style="color:var(--text-muted); font-size:0.9rem;"><%= messages.length %> message<%= messages.length !== 1 ? 's' : '' %> total</span>
+  </div>
+
+  <% if (messages.length === 0) { %>
+    <div style="background:white; padding:60px; text-align:center; border-radius:12px; box-shadow:var(--shadow); color:var(--text-muted);">
+      <p style="font-size:2.5rem; margin-bottom:12px;">📭</p>
+      <h3>No messages yet</h3>
+      <p style="margin-top:8px;">Contact form submissions will appear here.</p>
+    </div>
+  <% } else { %>
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <% messages.forEach(msg => { %>
+        <div style="background:white; padding:24px; border-radius:12px; box-shadow:var(--shadow); border-left:4px solid var(--primary);">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+            <div>
+              <div style="font-weight:700; font-size:1rem; color:var(--text);">
+                <%= msg.name %>
+                <span style="font-weight:400; color:var(--text-muted); font-size:0.85rem; margin-left:8px;">
+                  &lt;<%= msg.email %>&gt;
+                </span>
+              </div>
+              <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">
+                <%= msg.createdAt.toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit' }) %>
+              </div>
+            </div>
+            <form action="/messages/delete/<%= msg._id %>" method="POST"
+                  onsubmit="return confirm('Delete this message?')">
+              <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+          </div>
+          <div style="font-weight:600; color:var(--primary); margin-bottom:8px;">
+            Subject: <%= msg.subject %>
+          </div>
+          <div style="color:#444; line-height:1.7; font-size:0.95rem;">
+            <%= msg.message %>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search: <%= query %> — WriteHub</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<%- include('../partials/navbar') %>
+
+<div class="search-content">
+  <% if (posts.length > 0) { %>
+    <div style="margin-bottom:24px;">
+      <h2 style="font-size:1.4rem; font-weight:700;">
+        Found <%= posts.length %> result<%= posts.length !== 1 ? 's' : '' %> for "<%= query %>"
+      </h2>
+    </div>
+    <% posts.forEach(post => { %>
+      <div class="search-result">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+          <span class="post-card-category"><%= post.category %></span>
+          <span style="color:var(--text-muted); font-size:0.8rem;">📖 <%= post.readingTime %> min read</span>
+        </div>
+        <h3><a href="/post/<%= post._id %>"><%= post.title %></a></h3>
+        <p><%= post.excerpt || post.content.substring(0, 160) + '...' %></p>
+      </div>
+    <% }) %>
+  <% } else { %>
+    <div class="no-results">
+      <p style="font-size:3rem; margin-bottom:12px;">🔍</p>
+      <h3>No results for "<%= query %>"</h3>
+      <p style="margin-top:8px;">Try different keywords or browse by category.</p>
+      <a href="/" class="btn btn-primary" style="margin-top:20px; display:inline-block;">Browse All Posts</a>
+    </div>
+  <% } %>
+</div>
+
+<footer>
+  <p>© 2026 <strong>WriteHub</strong> — Ideas Worth Writing. Stories Worth Reading.</p>
+</footer>
+
+</body>
+</html>

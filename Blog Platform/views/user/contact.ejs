@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — WriteHub</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<%- include('../partials/navbar') %>
+
+<div class="page-hero">
+  <h1>Get In Touch</h1>
+  <p>Have a story to share or a question to ask? We would love to hear from you.</p>
+</div>
+
+<div class="contact-content">
+  <div class="contact-card">
+    <h2>Send a Message</h2>
+    <p>Fill out the form below and we will get back to you as soon as possible.</p>
+
+    <% if (success) { %>
+      <div style="background:#d1fae5; color:#065f46; padding:14px 18px; border-radius:8px; margin-bottom:24px; border-left:4px solid #059669; font-weight:600;">
+        ✅ Your message has been sent successfully! We will get back to you soon.
+      </div>
+    <% } %>
+
+    <form action="/contact" method="POST">
+      <div class="form-group">
+        <label>Your Name *</label>
+        <input type="text" name="name" placeholder="Enter your name" required />
+      </div>
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" name="email" placeholder="your@email.com" required />
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" name="subject" placeholder="What is this about?" />
+      </div>
+      <div class="form-group">
+        <label>Message *</label>
+        <textarea name="message" placeholder="Tell us what is on your mind..." rows="5" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 <strong>WriteHub</strong> — Ideas Worth Writing. Stories Worth Reading.</p>
+</footer>
+
+</body>
+</html>

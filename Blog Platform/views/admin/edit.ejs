@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Post — WriteHub Admin</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<nav class="admin-navbar">
+  <div class="admin-brand">Write<span>Hub</span> Admin</div>
+  <div class="admin-nav-links">
+    <a href="/dashboard">← Dashboard</a>
+    <a href="/logout" class="btn-logout">Logout</a>
+  </div>
+</nav>
+
+<div class="admin-content">
+  <div class="admin-form-card">
+    <h2>Edit Post</h2>
+    <form action="/edit/<%= post._id %>" method="POST">
+
+      <div class="form-group">
+        <label>Post Title *</label>
+        <input type="text" name="title" value="<%= post.title %>" required />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category *</label>
+          <select name="category" required>
+            <% categories.forEach(cat => { %>
+              <option value="<%= cat %>" <%= post.category === cat ? 'selected' : '' %>><%= cat %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select name="status">
+            <option value="published" <%= post.status === 'published' ? 'selected' : '' %>>Published</option>
+            <option value="draft"     <%= post.status === 'draft'     ? 'selected' : '' %>>Draft</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Excerpt</label>
+        <input type="text" name="excerpt" value="<%= post.excerpt || '' %>" />
+      </div>
+
+      <div class="form-group">
+        <label>Content *</label>
+        <textarea name="content" rows="14" required><%= post.content %></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Tags (comma separated)</label>
+        <input type="text" name="tags" value="<%= post.tags ? post.tags.join(', ') : '' %>" />
+      </div>
+
+      <div style="display:flex; gap:12px;">
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a href="/dashboard" class="btn" style="background:var(--bg-dark); color:var(--text);">Cancel</a>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

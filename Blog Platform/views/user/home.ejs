@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WriteHub — Ideas Worth Writing</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<%- include('../partials/navbar') %>
+
+<div class="hero">
+  <h1>Ideas Worth <span>Writing.</span></h1>
+  <p>Stories Worth Reading.</p>
+</div>
+
+<div class="categories">
+  <div class="categories-inner">
+    <a href="/" class="cat-btn <%= !selectedCategory ? 'active' : '' %>">All</a>
+    <% categories.forEach(cat => { %>
+      <a href="/?category=<%= encodeURIComponent(cat) %>"
+         class="cat-btn <%= selectedCategory === cat ? 'active' : '' %>"><%= cat %></a>
+    <% }) %>
+  </div>
+</div>
+
+<div class="posts-section">
+  <div class="container">
+    <h2 class="section-title">
+      <%= selectedCategory ? selectedCategory + ' Posts' : 'Latest Posts' %>
+    </h2>
+
+    <% if (posts.length === 0) { %>
+      <div style="text-align:center; padding:60px; color:var(--text-muted);">
+        <p style="font-size:3rem; margin-bottom:16px;">📭</p>
+        <h3 style="margin-bottom:8px;">No posts found</h3>
+        <p>Check back soon for new content!</p>
+      </div>
+    <% } else { %>
+      <div class="posts-grid">
+        <% posts.forEach(post => { %>
+          <%
+            const icons = {
+              'Technology':       '💻',
+              'Productivity':     '⚡',
+              'Student Life':     '🎓',
+              'Books & Learning': '📚',
+              'Project Showcase': '🚀'
+            };
+            const icon = icons[post.category] || '📝';
+          %>
+          <div class="post-card">
+            <div class="post-card-img"><%= icon %></div>
+            <div class="post-card-body">
+              <span class="post-card-category"><%= post.category %></span>
+              <h3><a href="/post/<%= post._id %>"><%= post.title %></a></h3>
+              <p><%= post.excerpt || post.content.substring(0, 120) + '...' %></p>
+              <div class="post-card-meta">
+                <span><%= post.createdAt.toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' }) %></span>
+                <span class="read-time">📖 <%= post.readingTime %> min read</span>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+
+    <% if (totalPages > 1) { %>
+      <div class="pagination">
+        <% if (currentPage > 1) { %>
+          <a href="/?page=<%= currentPage - 1 %><%= selectedCategory ? '&category=' + encodeURIComponent(selectedCategory) : '' %>"
+             class="page-btn">← Prev</a>
+        <% } %>
+        <% for (let i = 1; i <= totalPages; i++) { %>
+          <a href="/?page=<%= i %><%= selectedCategory ? '&category=' + encodeURIComponent(selectedCategory) : '' %>"
+             class="page-btn <%= i === currentPage ? 'active' : '' %>"><%= i %></a>
+        <% } %>
+        <% if (currentPage < totalPages) { %>
+          <a href="/?page=<%= currentPage + 1 %><%= selectedCategory ? '&category=' + encodeURIComponent(selectedCategory) : '' %>"
+             class="page-btn">Next →</a>
+        <% } %>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 <strong>WriteHub</strong> — Ideas Worth Writing. Stories Worth Reading.</p>
+</footer>
+
+</body>
+</html>

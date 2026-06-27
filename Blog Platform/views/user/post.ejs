@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= post.title %> — WriteHub</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<%- include('../partials/navbar') %>
+
+<div class="post-header">
+  <div class="container">
+    <div class="post-header-meta">
+      <span class="post-category"><%= post.category %></span>
+      <span class="post-meta-item">By <%= post.author %></span>
+      <span class="post-meta-item">•</span>
+      <span class="post-meta-item">
+        <%= post.createdAt.toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' }) %>
+      </span>
+      <span class="post-meta-item">•</span>
+      <span class="post-meta-item">📖 <%= post.readingTime %> min read</span>
+      <span class="post-meta-item">•</span>
+      <span class="post-meta-item">👁 <%= post.views %> views</span>
+    </div>
+    <h1 class="post-title"><%= post.title %></h1>
+  </div>
+</div>
+
+<div class="post-content">
+  <% post.content.split('\n').forEach(para => { %>
+    <% if (para.trim()) { %><p><%= para %></p><% } %>
+  <% }) %>
+</div>
+
+<% if (post.tags && post.tags.length > 0) { %>
+  <div class="post-tags">
+    <% post.tags.forEach(tag => { %>
+      <span class="tag">#<%= tag %></span>
+    <% }) %>
+  </div>
+<% } %>
+
+<% if (relatedPosts.length > 0) { %>
+  <div class="related-posts">
+    <h3>More in <%= post.category %></h3>
+    <div class="related-grid">
+      <% relatedPosts.forEach(rp => { %>
+        <div class="related-card">
+          <span class="post-card-category"><%= rp.category %></span>
+          <h4><a href="/post/<%= rp._id %>"><%= rp.title %></a></h4>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+<% } %>
+
+<div class="comments-section">
+  <h3>Comments (<%= comments.length %>)</h3>
+
+  <% if (comments.length === 0) { %>
+    <p style="color:var(--text-muted); margin-bottom:24px;">No comments yet — be the first to share your thoughts!</p>
+  <% } else { %>
+    <% comments.forEach(comment => { %>
+      <div class="comment-card">
+        <div class="comment-author"><%= comment.name %></div>
+        <div class="comment-date">
+          <%= comment.createdAt.toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' }) %>
+        </div>
+        <div class="comment-content"><%= comment.content %></div>
+      </div>
+    <% }) %>
+  <% } %>
+
+  <div class="comment-form">
+    <h4>Leave a Comment</h4>
+    <form action="/comment/<%= post._id %>" method="POST">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required />
+      </div>
+      <div class="form-group">
+        <label>Your Comment</label>
+        <textarea name="content" placeholder="Write your comment here..." rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Post Comment</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 <strong>WriteHub</strong> — Ideas Worth Writing. Stories Worth Reading.</p>
+</footer>
+
+</body>
+</html>

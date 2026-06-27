@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — WriteHub Admin</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<nav class="admin-navbar">
+  <div class="admin-brand">Write<span>Hub</span> Admin</div>
+  <div class="admin-nav-links">
+    <a href="/messages">Messages</a>
+    <a href="/">View Blog</a>
+    <a href="/logout" class="btn-logout">Logout</a>
+  </div>
+</nav>
+
+<div class="admin-content">
+  <div class="admin-header">
+    <h1>Dashboard</h1>
+    <a href="/add" class="btn btn-primary">+ New Post</a>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-number"><%= totalPosts %></div>
+      <div class="stat-label">Total Posts</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number"><%= publishedPosts %></div>
+      <div class="stat-label">Published</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number"><%= draftPosts %></div>
+      <div class="stat-label">Drafts</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number"><%= totalComments %></div>
+      <div class="stat-label">Comments</div>
+    </div>
+    <div class="stat-card" style="border-top-color:#6366f1; cursor:pointer;" onclick="window.location='/messages'">
+      <div class="stat-number" style="color:#6366f1;"><%= totalMessages %></div>
+      <div class="stat-label">Messages</div>
+    </div>
+  </div>
+
+  <div class="posts-table-card">
+    <div class="table-header">All Posts</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Views</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% posts.forEach(post => { %>
+          <tr>
+            <td style="max-width:280px; font-weight:600;"><%= post.title %></td>
+            <td><%= post.category %></td>
+            <td><span class="badge badge-<%= post.status %>"><%= post.status %></span></td>
+            <td><%= post.views %></td>
+            <td><%= post.createdAt.toLocaleDateString('en-IN') %></td>
+            <td>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <a href="/edit/<%= post._id %>" class="btn btn-edit">Edit</a>
+                <form action="/delete/<%= post._id %>" method="POST"
+                      onsubmit="return confirm('Delete this post?')">
+                  <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</body>
+</html>
